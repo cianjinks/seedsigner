@@ -1222,12 +1222,12 @@ class KeyboardScreen(BaseTopNavScreen):
         # Start the interactive update loop
         while True:
             input = self.hw_inputs.wait_for(
-                HardwareButtonsConstants.KEYS__LEFT_RIGHT_UP_DOWN + [HardwareButtonsConstants.KEY_PRESS, HardwareButtonsConstants.KEY3]
+                HardwareButtonsConstants.KEYS__LEFT_RIGHT_UP_DOWN + [HardwareButtonsConstants.KEY2, HardwareButtonsConstants.KEY3]
             )
 
             with self.renderer.lock:
                 # Check possible exit conditions   
-                if self.top_nav.is_selected and input == HardwareButtonsConstants.KEY_PRESS:
+                if self.top_nav.is_selected and input == HardwareButtonsConstants.KEY2:
                     return RET_CODE__BACK_BUTTON
 
                 elif self.show_save_button and input == HardwareButtonsConstants.KEY3:
@@ -1266,13 +1266,13 @@ class KeyboardScreen(BaseTopNavScreen):
                     self.top_nav.is_selected = True
                     self.top_nav.render_buttons()
 
-                elif ret_val in Keyboard.ADDITIONAL_KEYS and input == HardwareButtonsConstants.KEY_PRESS:
+                elif ret_val in Keyboard.ADDITIONAL_KEYS and input == HardwareButtonsConstants.KEY2:
                     if ret_val == Keyboard.KEY_BACKSPACE["code"]:
                         if len(self.user_input) > 0:
                             self.user_input = self.user_input[:-1]
                             self.cursor_position -= 1
 
-                elif input == HardwareButtonsConstants.KEY_PRESS and ret_val not in Keyboard.ADDITIONAL_KEYS:
+                elif input == HardwareButtonsConstants.KEY2 and ret_val not in Keyboard.ADDITIONAL_KEYS:
                     # User has locked in the current letter
                     if self.keys_to_values:
                         # Map the Key display char to its output value (e.g. dice icon to digit)
@@ -1296,7 +1296,7 @@ class KeyboardScreen(BaseTopNavScreen):
                 elif input in HardwareButtonsConstants.KEYS__LEFT_RIGHT_UP_DOWN:
                     # Live joystick movement; haven't locked this new letter in yet.
                     # Leave current spot blank for now. Only update the active keyboard keys
-                    # when a selection has been locked in (KEY_PRESS) or removed ("del").
+                    # when a selection has been locked in (KEY2) or removed ("del").
                     pass
 
                 # Render the text entry display and cursor block

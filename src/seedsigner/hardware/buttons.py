@@ -15,7 +15,6 @@ class HardwareButtons(Singleton):
         KEY_DOWN_PIN = 35
         KEY_LEFT_PIN = 29
         KEY_RIGHT_PIN = 37
-        KEY_PRESS_PIN = 33
 
         KEY1_PIN = 40
         KEY2_PIN = 38
@@ -27,7 +26,6 @@ class HardwareButtons(Singleton):
         KEY_DOWN_PIN = 11
         KEY_LEFT_PIN = 3
         KEY_RIGHT_PIN = 15
-        KEY_PRESS_PIN = 7
 
         KEY1_PIN = 16
         KEY2_PIN = 12
@@ -46,7 +44,6 @@ class HardwareButtons(Singleton):
             GPIO.setup(HardwareButtons.KEY_DOWN_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP)  # Input with pull-up
             GPIO.setup(HardwareButtons.KEY_LEFT_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP)  # Input with pull-up
             GPIO.setup(HardwareButtons.KEY_RIGHT_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP) # Input with pull-up
-            GPIO.setup(HardwareButtons.KEY_PRESS_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP) # Input with pull-up
             GPIO.setup(HardwareButtons.KEY1_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP)      # Input with pull-up
             GPIO.setup(HardwareButtons.KEY2_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP)      # Input with pull-up
             GPIO.setup(HardwareButtons.KEY3_PIN, GPIO.IN, pull_up_down=GPIO.PUD_UP)      # Input with pull-up
@@ -179,7 +176,6 @@ class HardwareButtonsConstants:
         KEY_DOWN = 35
         KEY_LEFT = 29
         KEY_RIGHT = 37
-        KEY_PRESS = 33
 
         KEY1 = 40
         KEY2 = 38
@@ -189,7 +185,6 @@ class HardwareButtonsConstants:
         KEY_DOWN = 11
         KEY_LEFT = 3
         KEY_RIGHT = 15
-        KEY_PRESS = 7
 
         KEY1 = 16
         KEY2 = 12
@@ -202,11 +197,10 @@ class HardwareButtonsConstants:
         KEY_DOWN,
         KEY_LEFT,
         KEY_RIGHT,
-        KEY_PRESS,
         KEY1,
         KEY2,
         KEY3,
     ]
 
     KEYS__LEFT_RIGHT_UP_DOWN = [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]
-    KEYS__ANYCLICK = [KEY_PRESS, KEY1, KEY2, KEY3]
+    KEYS__ANYCLICK = [KEY1, KEY2, KEY3]

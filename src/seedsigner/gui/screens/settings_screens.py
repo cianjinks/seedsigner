@@ -69,17 +69,6 @@ class IOTestScreen(BaseTopNavScreen):
         dpad_center_x = GUIConstants.EDGE_PADDING + input_button_width + GUIConstants.COMPONENT_PADDING
         dpad_center_y = int((self.canvas_height - input_button_height)/2)
 
-        self.joystick_click_button = IconButton(
-            icon_name=FontAwesomeIconConstants.CIRCLE,
-            icon_size=GUIConstants.ICON_INLINE_FONT_SIZE - 6,
-            width=input_button_width,
-            height=input_button_height,
-            screen_x=dpad_center_x,
-            screen_y=dpad_center_y,
-            outline_color=GUIConstants.ACCENT_COLOR,
-        )
-        self.components.append(self.joystick_click_button)
-
         self.joystick_up_button = IconButton(
             icon_name=SeedSignerIconConstants.CHEVRON_UP,
             icon_size=GUIConstants.ICON_INLINE_FONT_SIZE,
@@ -258,9 +247,6 @@ class IOTestScreen(BaseTopNavScreen):
                     cur_selected_button.render()
                     self.renderer.show_image()
                     return
-            
-            elif input == HardwareButtonsConstants.KEY_PRESS:
-                cur_selected_button = self.joystick_click_button
 
             elif input == HardwareButtonsConstants.KEY_UP:
                 cur_selected_button = self.joystick_up_button

@@ -80,7 +80,7 @@ class SeedMnemonicEntryScreen(BaseTopNavScreen):
         # Initialize the current matches
         self.possible_words = []
         if len(self.letters) > 1:
-            self.letters.append(" ")    # "Lock in" the last letter as if KEY_PRESS
+            self.letters.append(" ")    # "Lock in" the last letter as if KEY2
             self.calc_possible_alphabet()
             self.keyboard.update_active_keys(active_keys=self.possible_alphabet)
             self.keyboard.set_selected_key(selected_letter=self.letters[-2])
@@ -256,7 +256,7 @@ class SeedMnemonicEntryScreen(BaseTopNavScreen):
 
             with self.renderer.lock:
                 if self.is_input_in_top_nav:
-                    if input == HardwareButtonsConstants.KEY_PRESS:
+                    if input == HardwareButtonsConstants.KEY2:
                         # User clicked the "back" arrow
                         return RET_CODE__BACK_BUTTON
 
@@ -286,7 +286,7 @@ class SeedMnemonicEntryScreen(BaseTopNavScreen):
                     self.top_nav.left_button.render()
 
                 elif ret_val in Keyboard.ADDITIONAL_KEYS:
-                    if input == HardwareButtonsConstants.KEY_PRESS and ret_val == Keyboard.KEY_BACKSPACE["code"]:
+                    if input == HardwareButtonsConstants.KEY2 and ret_val == Keyboard.KEY_BACKSPACE["code"]:
                         self.letters = self.letters[:-2]
                         self.letters.append(" ")
 
@@ -352,17 +352,17 @@ class SeedMnemonicEntryScreen(BaseTopNavScreen):
 
                     return final_selection
 
-                elif input == HardwareButtonsConstants.KEY_PRESS and ret_val in self.possible_alphabet:
+                elif input == HardwareButtonsConstants.KEY2 and ret_val in self.possible_alphabet:
                     # User has locked in the current letter
                     if self.letters[-1] != " ":
                         # We'll save that locked in letter next but for now update the
                         # live text entry display with blank (" ") so that we don't try
                         # to autocalc matches against a second copy of the letter they
-                        # just selected. e.g. They KEY_PRESS on "s" to build "mus". If
+                        # just selected. e.g. They KEY2 on "s" to build "mus". If
                         # we advance the live block cursor AND display "s" in it, the
                         # current word would then be "muss" with no matches. If "mus"
                         # can get us to our match, we don't want it to disappear right
-                        # as we KEY_PRESS.
+                        # as we KEY2.
                         self.letters.append(" ")
                     else:
                         # clicked same letter twice in a row. Because of the above, an
@@ -391,7 +391,7 @@ class SeedMnemonicEntryScreen(BaseTopNavScreen):
                         # Replace the last letter w/the currently selected one. But don't
                         # call `calc_possible_alphabet()` because we want to still be able
                         # to freely float to a different letter; only update the active
-                        # keyboard keys when a selection has been locked in (KEY_PRESS) or
+                        # keyboard keys when a selection has been locked in (KEY2) or
                         # removed ("del").
                         self.letters = self.letters[:-1]
                         self.letters.append(ret_val)
@@ -910,7 +910,7 @@ class SeedAddPassphraseScreen(BaseTopNavScreen):
                     self.renderer.show_image()
                     return dict(passphrase=self.passphrase)
 
-                elif input == HardwareButtonsConstants.KEY_PRESS and self.top_nav.is_selected:
+                elif input == HardwareButtonsConstants.KEY2 and self.top_nav.is_selected:
                     # Back button clicked
                     return dict(passphrase=self.passphrase, is_back_button=True)
 
@@ -1005,7 +1005,7 @@ class SeedAddPassphraseScreen(BaseTopNavScreen):
                     self.top_nav.is_selected = True
                     self.top_nav.render_buttons()
 
-                elif ret_val in Keyboard.ADDITIONAL_KEYS and input == HardwareButtonsConstants.KEY_PRESS:
+                elif ret_val in Keyboard.ADDITIONAL_KEYS and input == HardwareButtonsConstants.KEY2:
                     if ret_val == Keyboard.KEY_BACKSPACE["code"]:
                         if cursor_position == 0:
                             pass
@@ -1036,7 +1036,7 @@ class SeedAddPassphraseScreen(BaseTopNavScreen):
                     # Update the text entry display and cursor
                     self.text_entry_display.render(self.passphrase, cursor_position)
 
-                elif input == HardwareButtonsConstants.KEY_PRESS and ret_val not in Keyboard.ADDITIONAL_KEYS:
+                elif input == HardwareButtonsConstants.KEY2 and ret_val not in Keyboard.ADDITIONAL_KEYS:
                     # User has locked in the current letter
                     if cursor_position == len(self.passphrase):
                         self.passphrase += ret_val
@@ -1050,7 +1050,7 @@ class SeedAddPassphraseScreen(BaseTopNavScreen):
                 elif input in HardwareButtonsConstants.KEYS__LEFT_RIGHT_UP_DOWN or keyboard_swap:
                     # Live joystick movement; haven't locked this new letter in yet.
                     # Leave current spot blank for now. Only update the active keyboard keys
-                    # when a selection has been locked in (KEY_PRESS) or removed ("del").
+                    # when a selection has been locked in (KEY2) or removed ("del").
                     pass
             
                 if keyboard_swap:
